@@ -144,7 +144,7 @@ pal_pnn2 <- colorNumeric(
 # UI
 # =====================================================
 
-# Create page
+# Create Page
 shinyApp = dashboardPage(
   title = "Clean Water Act Wetland Permit Cumulative Impacts",
   header = dashboardHeader(),
