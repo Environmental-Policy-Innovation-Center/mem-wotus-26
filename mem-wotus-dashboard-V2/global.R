@@ -33,17 +33,17 @@ library(bslib)
 
 # Check working directory
 #setwd()
-#getwd()
+getwd()
 
 # Load CSV file from personal desktop folder into R
-clean_orm_Wilmington <- read.csv("C:\Duke_MEM_MP_2026_2027_CWA_Data_Viz\clean1625_Wilmington.csv")
+clean_orm_Wilmington <- read.csv("C:/Duke_MEM_MP_2026_2027_CWA_Data_Viz/clean1625_Wilmington.csv")
 
 # Filter for last wetland permit reporting period (2021-2025) to reflect updates from ORM SOP 2021
 NC_post_2021 <- clean_orm_Wilmington %>%
   filter(fiscal_year %in% c(2021, 2022, 2023, 2024, 2025))
 
 #Remove Section 10-only permits from data set
-NC_post_2021 <- NC_post_2021 %>%
+NC_post_2021 <- NC_post_2021 |>
   filter(grepl("Section 103|Section 404|Section 10/404|Section 10/103|Section 10/404/103", permit_authority))
 
 # Filter more columns
@@ -55,6 +55,7 @@ NC_post2021 <- NC_post_2021 %>%
     pnn,
     permit_authority,
     compensatory_mitigation_rqd,
+    cowardin_name,
     mitigation_permittee_rsp,
     end_date,
     federally_complete_date,
@@ -81,6 +82,43 @@ NC_waters <- NC_post2021 %>%
   st_as_sf(
     coords = c("waters_longitude", "waters_latitude"),
     crs = 4269)
+
+NC_waters <- NC_waters %>%
+  mutate(
+    impact_types = case_when(
+      impact_type == "Conversion of waters type (forested wetland to emergent wetland, stream to lake)" ~
+        "Conversion of waters type",
+      
+      impact_type == "Dredging (Section 10)" ~
+        "Dredging",
+      
+      impact_type == "Excavation associated with the discharge of dredged or fill material" ~
+        "Excavation",
+      
+      impact_type == "Other (Aquaculture, Work, Aerial or Submarine cable crossings)" ~
+        "Other",
+      
+      impact_type == "Removal (Sec 10 structures)" ~
+        "Structure (to remove)",
+      
+      impact_type == "Structure (Sec 10 only)" ~
+        "Structure (to build)",
+      
+      impact_type == "Transport of dredged material (Sec 103)" ~
+        "Dredged material transport",
+      
+      impact_type == "Work (non-fill, Section 10)" ~
+        "Other",
+      
+      impact_type == "" ~
+        "Unknown",
+      
+      is.na(impact_type) ~
+        "Unknown",
+      
+      TRUE ~ impact_type
+    )
+  )
 
 # Load county and HUC8 boundaries from repository Data folder
 # Transform to WGS84 (EPSG:4326) for Leaflet
@@ -109,7 +147,7 @@ pal_action <- colorFactor(
   palette = "Set1",
   domain = sort(
     unique(
-      na.omit(NC_waters$action_type))))
+      na.omit(NC_waters$impact_types))))
 
 # -------------------------
 # Page 2: PNN Type Map by Watershed
@@ -145,3 +183,49 @@ pal_pnn2 <- colorNumeric(
   palette = "viridis",
   domain = NC_HUC8_map$pnn_count
 )
+
+
+
+
+# Filter for NNL Permanent impact only
+NC_waters <- NC_waters %>% mutate(
+  cowardin_code = trimws(sub("-.*", "", cowardin_name)))
+
+NC_LOSS <- NC_waters %>%
+  filter(
+    action == "Impact",
+    impact_duration == "Permanent",
+    impact_type %in% c(
+      "Discharge of fill material",
+      "Discharge of dredged material"))
+# Replication of permanent losses includes excavation
+
+NC_Wetland <- NC_waters %>%
+  filter(action == "Impact",
+         impact_duration == "Permanent",
+         impact_type %in% c(
+           "Discharge of fill material",
+           "Discharge of dredged material"),
+    cowardin_code %in% c("RP", "EM", "SS", "FO", "P", "M2", "E2", "M1", "E1", "L") |
+      resource_type %in% c(
+        "Non-Tidal Wetland",
+        "Tidal Wetland",
+        "Lake",
+        "Pond",
+        "Harbor/Ocean"))
+
+NC_Stream <- NC_waters %>%
+  filter(action == "Impact",
+         impact_duration == "Permanent",
+         impact_type %in% c(
+           "Discharge of fill material",
+           "Discharge of dredged material"),
+    cowardin_code == "R" |
+      resource_type == "River/Stream")
+
+NC_GAIN <- NC_waters %>%
+  filter(impact_type == "Ecological restoration" )
+           
+           
+           
+           

@@ -3,6 +3,7 @@
 # Created for Environmental Policy Innovation Center
 # Created by Elizabeth Miles-Flynn and Madison Glenn on 12-02-2026
 
+
 ##############
 ##### UI #####
 ##############
@@ -14,124 +15,222 @@ ui <- dashboardPage(
   # Create Top Banner Header
   # ==================================================
   header = dashboardHeader(
-    # Replace default title with custom HTML
-    title = tags$div(
-      # Use CSS flexbox to arrange items horizontally
+    titleWidth = 0,
+    title = NULL,
+    tags$li(
+      class = "dropdown",
       style = "
-        display: flex;
-        align-items: center;
-        width: 100%;
-      ",
-      # --------------------------------------------------
-      # Header logos (left-side)
-      # --------------------------------------------------
+      width: 100%;
+      height: 50px;
+      padding: 0;
+      margin: 0;
+    ",
+      
       tags$div(
         style = "
-          position: absolute;
-          left: 10 px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-right: 20px;
-        ",
+        display:flex;
+        align-items:center;
+        height:50px;
+        width:100%;
+        padding-left:15px;
+        padding-right:20px;
+        gap:20px;
+        white-space:nowrap;
+      ",
         
         tags$img(
-          src = "epic-logo.png", # File stored in www folder
-          height = "35px"
+          src = "epic-logo.png",
+          height = "40px"
         ),
-      
+        
         tags$img(
-          src = "nicholas-school-logo.png", # File stored in www folder
-          height = "35px"
-        )
-      ),
-      
-      # --------------------------------------------------
-      # Header Title (Center)
-      # --------------------------------------------------
-      tags$span(
-        "USACE-Wilmington District National Wetland Permits Explorer",
-        style = "
-        font-weight: bold;
-        font-sze: 18px;
-        color: Green;
-        white-space: nowrap;
-        margin-right: 25px;
-        "
-      )
-    ),
-    
-    # --------------------------------------------------
-    # Header Navigation Tabs (Center-right)
-    # --------------------------------------------------
-    tags$li(
-      class = "dropdown",
-      tags$a(
-        href = "#shiny-tab-home",
-        `data-toggle` = "tab",
-        icon = icon("house"),
-        "Home"
-      )
-    ),
-    
-    tags$li(
-      class = "dropdown",
-      tags$a(
-        href = "#shiny-tab-page1",
-        `data-toggle` = "tab",
-        icon = icon("water"),
-        "NWP Locations"
-      )
-    ),
-    
-    tags$li(
-      class = "dropdown",
-      tags$a(
-        href = "#shiny-tab-page2",
-        `data-toggle` = "tab",
-        icon = icon("map"),
-        "Cumulative Impacts"
-      )
-    ),
-    
-    tags$li(
-      class = "dropdown",
-      tags$a(
-        href = "#shiny-tab-page3",
-        `data-toggle` = "tab",
-        icon = icon("table"),
-        "All Permits"
-      )
-    ),
-    
-    # Help Button (Top Right)
-    tags$li(
-      class = "dropdown",
-      actionLink(
-        "help_btn",
-        tagList(
-          icon("circle-question"),
-          "Help"
+          src = "nicholas-school-logo.png",
+          height = "40px"
         ),
-        style = "
-        color: white;
-        padding-top: 15px;
-        padding-right: 20px;
+        
+        tags$span(
+          "USACE-Wilmington District National Wetland Permits Explorer",
+          style = "
+          font-size:20px;
+          font-weight:600;
+          color:white;
+        "
+        ),
+        
+        tags$div(style = "margin-left:auto;"),
+        
+        actionLink(
+          "help_btn",
+          tagList(
+            icon("circle-question"),
+            "Help"
+          ),
+          style = "
+          color:white;
+          font-size:18px;
         "
         )
       )
-    ),
+    )
+  ),
   # ==================================================
   # Format Dashboard Body
   # ==================================================
-  dashboardBody(
-    tabItems(
+  sidebar = dashboardSidebar(
+    collapsed = FALSE,
+    sidebarMenu(id = "tabs",
+      
+      menuItem(
+        "Home",
+        tabName = "home",
+        icon = icon("house")
+      ),
+      
+      menuItem(
+        "All Permits",
+        tabName = "page1",
+        icon = icon("table")
+      ),
+      
+      menuItem(
+        "NWP Locations",
+        tabName = "page2",
+        icon = icon("droplet")
+      ),
+      
+      menuItem(
+        "Cumulative Impacts",
+        tabName = "page3",
+        icon = icon("chart-column")
+      ))),
+  
+  body = dashboardBody(
+    tags$head(
+      tags$style(HTML("
+
+    .main-header .logo {
+      width: 250px !important;
+      overflow: hidden !important;
+    }
+
+    .main-header .navbar {
+      margin-left: 250px !important;
+    }
+
+  "))
+    ),
+      
+      tabItems(
     # -------------------------------------
     # PAGE 0
     # -------------------------------------
     tabItem(
       tabName = "home",
-      ...
+      # -------------------------------------
+      # PAGE 0 (Row 1): Large and small text box
+      # -------------------------------------
+      fluidRow(
+        
+        box(
+          title = "Welcome",
+          width = 9,
+          p("Introduction to the National Wetland Permit Explorer."),
+          p("Describe the purpose of the dashboard, methodology, and key uses.")
+        ),
+        
+        box(
+          title = "Quick Facts",
+          width = 3,
+          p("Permits Included"),
+          p("Years Covered"),
+          p("Districts Included")
+        )),
+      
+      # -------------------------------------
+      # PAGE 0 (Row 2): TEXT BOX & 3 NAVIGATION BUTTONS
+      # -------------------------------------
+      
+      fluidRow(
+        
+        box(
+          title = "Getting Started",
+          width = 9,
+          p("Use the buttons on the right to explore permit locations, cumulative impacts, and permit records.")
+        ),
+        
+        box(
+          title = "Navigate",
+          width = 3,
+          actionButton(
+            "goto_page1",
+            "All Permits",
+            width = "100%"
+          ),
+          
+          br(), br(),
+          
+          actionButton(
+            "goto_page2",
+            "NWP Locations",
+            width = "100%"
+          ),
+          
+          br(), br(),
+          
+          actionButton(
+            "goto_page3",
+            "Wetland Cummulative Impacts",
+            width = "100%"
+        ),
+        
+        br(), br(),
+        
+        actionButton(
+          "goto_page4",
+          "Stream Cumulative Impacts",
+          width = "100%"
+        )
+        )),
+      
+      # -------------------------------------
+      # PAGE 0 (Row 3): DROPDOWN MENU & # INFO BOXES
+      # -------------------------------------
+      
+      fluidRow(
+        
+        box(
+          title = "About",
+          width = 3,
+          collapsible = TRUE,
+          collapsed = TRUE,
+          p("This dashboard summarizes Clean Water Act Section 404 permitting activity in North Carolina.")
+        ),
+        
+        box(
+          title = "Data Sources",
+          width = 3,
+          collapsible = TRUE,
+          collapsed = TRUE,
+          p("Permit records were obtained from the U.S. Army Corps of Engineers ORM database and spatial boundary data from North Carolina county GIS sources.")
+        ),
+        
+        box(
+          title = "Methods",
+          width = 3,
+          collapsible = TRUE,
+          collapsed = TRUE,
+          p("Permit locations were converted to sf objects, projected into a common coordinate reference system, and visualized using Leaflet and ggplot2.")
+        ),
+        
+        box(
+          title = "Definitions",
+          width = 3,
+          collapsible = TRUE,
+          collapsed = TRUE,
+          p("Authorized Fill Acres refers to the acreage of wetlands or waters approved for impact under a Section 404 permit.")
+        )
+        
+      )
     
     # -------------------------------------
     # PAGE 1
@@ -142,48 +241,72 @@ ui <- dashboardPage(
       # -------------------------------------
       # PAGE 1 (Row 1): FILTER DATA PANEL
       # -------------------------------------
-      fluidRow(column(
-          width = 12,
-          
-          actionButton(
-            "select_all",
-            "Select All Filters",
-            icon = icon("check-square")),
-          
-          actionButton(
-            "clear_all",
-            "Clear All Filters",
-            icon = icon("square")),
-          
-          br(),
-          br())),
-      
       fluidRow(
-        column(width = 2,
-          checkboxGroupInput(
-            "action_type_filter",
-            "Action Type",
-            choices = NULL)),
-        column(width = 2,
-          checkboxGroupInput(
-            "mitigation_filter",
-            "Compensatory Mitigation Required",
-            choices = NULL)),
-        column(width = 2,
-          checkboxGroupInput(
-            "authority_filter",
-            "Permit Authority",
-            choices = NULL)),
-        column(width = 3,
-          checkboxGroupInput(
-            "impact_filter",
-            "Impact Type",
-            choices = NULL)),
-        column(width = 3,
-          checkboxGroupInput(
-            "wetland_filter",
-            "Wetland Type",
-            choices = NULL))),
+        
+        box(
+          title = "Filters",
+          width = 12,
+          collapsible = TRUE,
+          
+          # -------------------------
+          # Check Boxes
+          # -------------------------
+          
+          fluidRow(
+            
+            column(
+              width = 2,
+              checkboxGroupInput(
+                "fiscal_year_filter",
+                "Fiscal Year",
+                choices = NULL
+              )
+            ),
+            
+            column(
+              width = 2,
+              checkboxGroupInput(
+                "action_type_filter",
+                "Action Type",
+                choices = NULL
+              )
+            ),
+            
+            column(
+              width = 2,
+              checkboxGroupInput(
+                "mitigation_filter",
+                "Mitigation Required",
+                choices = NULL
+              )
+            ),
+            
+            column(
+              width = 2,
+              checkboxGroupInput(
+                "authority_filter",
+                "Permit Authority",
+                choices = NULL
+              )
+            ),
+            
+            column(
+              width = 2,
+              checkboxGroupInput(
+                "impact_filter",
+                "Impact Type",
+                choices = NULL
+              )
+            ),
+            
+            column(
+              width = 2,
+              checkboxGroupInput(
+                "wetland_filter",
+                "Wetland Type",
+                choices = NULL
+              ))
+          ))),
       
       # -------------------------------------
       # PAGE 1 (Row 2): COUNT VALUE BOXES
@@ -201,7 +324,7 @@ ui <- dashboardPage(
         box(title = "NWPs Map",
             width = 12,
             collapsible = TRUE,
-            leafletOutput("action_type_map",
+            leafletOutput("impact_types_map",
                           height = 600))),
       # -------------------------------------
       # PAGE 1 (Row 4): NWP CHARTS
@@ -298,14 +421,13 @@ ui <- dashboardPage(
       fluidRow(
         
         box(
-          title = "Impact & Mitigation Metric",
-          width = 12,
+          title = "Wetland Impact & Mitigation Metric",
+          width = 6,
           collapsible = TRUE,
           
           radioButtons(
             "impact_metric",
             NULL,
-            
             choices = c(
               "Authorized Fill Acres" = "auth_fill_acres",
               "Authorized Structure Acres" = "auth_struc_acres",
@@ -313,10 +435,32 @@ ui <- dashboardPage(
               "Authorized Dredge Removal Acres" = "auth_drg_remvl_acres",
               "Mitigation Required Acres" = "mit_req_acres"
             ),
-            
             selected = "auth_fill_acres",
-            inline = TRUE))
+            inline = TRUE
+          )
         ),
+        
+        box(
+          title = "Stream Impact & Mitigation Metric",
+          width = 6,
+          collapsible = TRUE,
+          
+          radioButtons(
+            "impact_metricB",
+            NULL,
+            choices = c(
+              "Authorized Fill Acres" = "auth_fill_acres",
+              "Authorized Structure Acres" = "auth_struc_acres",
+              "Authorized Dredge Fill Acres" = "auth_drg_fill_acres",
+              "Authorized Dredge Removal Acres" = "auth_drg_remvl_acres",
+              "Mitigation Required Acres" = "mit_req_acres"
+            ),
+            selected = "auth_fill_acres",
+            inline = TRUE
+          )
+        )
+        
+      ),
       
       # -------------------------------------
       # PAGE 3 (Row 2): VALUE BOXES
@@ -324,11 +468,36 @@ ui <- dashboardPage(
       
       fluidRow(
         
-        valueBoxOutput("impact_box9", width = 3),
-        valueBoxOutput("impact_box10", width = 3),
-        valueBoxOutput("impact_box11", width = 3),
-        valueBoxOutput("impact_box12", width = 3)
-
+        box(
+          title = "Wetland Summary",
+          width = 6,
+          
+          fluidRow(
+            valueBoxOutput("impact_box9", width = 6),
+            valueBoxOutput("impact_box10", width = 6)
+          ),
+          
+          fluidRow(
+            valueBoxOutput("impact_box11", width = 6),
+            valueBoxOutput("impact_box12", width = 6)
+          )
+        ),
+        
+        box(
+          title = "Stream Summary",
+          width = 6,
+          
+          fluidRow(
+            valueBoxOutput("impact_box13", width = 6),
+            valueBoxOutput("impact_box14", width = 6)
+          ),
+          
+          fluidRow(
+            valueBoxOutput("impact_box15", width = 6),
+            valueBoxOutput("impact_box16", width = 6)
+          )
+        )
+        
       ),
       
       # -------------------------------------
@@ -338,14 +507,28 @@ ui <- dashboardPage(
       fluidRow(
         
         box(
-          title = "Impact Map",
-          width = 12,
+          title = "Wetland Impact Map",
+          width = 6,
           collapsible = TRUE,
           
           leafletOutput(
             "impact_map",
-            height = 650)
-        )),
+            height = 650
+          )
+        ),
+        
+        box(
+          title = "Stream Impact Map",
+          width = 6,
+          collapsible = TRUE,
+          
+          leafletOutput(
+            "impact_mapB",
+            height = 650
+          )
+        )
+        
+      ),
       
       # -------------------------------------
       # PAGE 3 (Row 4): CHARTS
@@ -354,46 +537,99 @@ ui <- dashboardPage(
       fluidRow(
         
         box(
-          title = "Top Permit Authorities",
+          title = "Wetland Permit Authorities",
           width = 6,
           collapsible = TRUE,
           
           highchartOutput(
             "impact_authority_chart",
             height = 450
-          )),
+          )
+        ),
         
         box(
-          title = "Impact Type Distribution",
+          title = "Stream Permit Authorities",
           width = 6,
           collapsible = TRUE,
           
           highchartOutput(
-            "impact_type_chart",
-            height = 450)
-        )),
+            "impact_authority_chartB",
+            height = 450
+          )
+        )
+        
+      )
+      ,
       
       # -------------------------------------
-      # PAGE 3 (Row 5): TABLE
+      # PAGE 3 (Row 5): IMPACT TYPE CHARTS
       # -------------------------------------
       
       fluidRow(
         
         box(
-          title = "Permit Records",
-          width = 12,
+          title = "Wetland Impact Type Distribution",
+          width = 6,
+          collapsible = TRUE,
+          
+          highchartOutput(
+            "impact_types_chart",
+            height = 450
+          )
+        ),
+        
+        box(
+          title = "Stream Impact Type Distribution",
+          width = 6,
+          collapsible = TRUE,
+          
+          highchartOutput(
+            "impact_types_chartB",
+            height = 450
+          )
+        )
+        
+      ),    
+    
+      # -------------------------------------
+      # PAGE 3 (Row 6): TABLES
+      # -------------------------------------
+      
+      fluidRow(
+        
+        box(
+          title = "Wetland Permit Records",
+          width = 6,
           collapsible = TRUE,
           
           downloadButton(
             "impact_download",
-            "Download CSV"),
+            "Download Wetland CSV"
+          ),
           
           br(),
           br(),
           
           DTOutput("impact_table")
-    )))
-    ),
+        ),
+        
+        box(
+          title = "Stream Permit Records",
+          width = 6,
+          collapsible = TRUE,
+          
+          downloadButton(
+            "impact_downloadB",
+            "Download Stream CSV"
+          ),
+          
+          br(),
+          br(),
+          
+          DTOutput("impact_tableB")
+        )),
+      
+        ))))
   
 ####################
 #### INFO-MODAL ####
@@ -401,7 +637,7 @@ ui <- dashboardPage(
 
 InfoModal <- modalDialog(
   title = HTML(
-    "<b>USACE-Wilmington Distrist National Wetland Permit Explorar</b>"
+    "<b>USACE-Wilmington Distrist National Wetland Permit Explorer</b>"
   ),
   
   # --------------------------------------------------
@@ -528,58 +764,89 @@ InfoModal <- modalDialog(
   easyClose = TRUE,
   size = "l",
   footer = modalButton("Close")
-)),
+)
 
 ################
 #### SERVER ####
 ################
-server = function(session, input, output){
+server <- function(session, input, output){
+  
+  # --------------------------------------------------
+  # PAGE 0: WELCOME PAGE
+  # --------------------------------------------------
+  observeEvent(input$goto_page1, {
+    updateTabItems(
+      session,
+      "tabs",
+      selected = "page1")
+  })
+  
+  observeEvent(input$goto_page2, {
+    updateTabItems(
+      session,
+      "tabs",
+      selected = "page2")
+  })
+  
+  observeEvent(input$goto_page3, {
+    updateTabItems(
+      session,
+      "tabs",
+      selected = "page3")
+  })
+  
+  observeEvent(input$help_btn, {
+    showModal(InfoModal)
+  })
   
   # --------------------------------------------------
   # PAGE 1 (Row 1): CREATE FILTER DATA
   # --------------------------------------------------
-  observeEvent(input$select_all, {
-
+  observe({
+    
+    updateCheckboxGroupInput(
+      session,
+      "fiscal_year_filter",
+      choices = sort(unique(NC_waters$fiscal_year)),
+      selected = sort(unique(NC_waters$fiscal_year))
+    )
+    
     updateCheckboxGroupInput(
       session,
       "action_type_filter",
-      selected = sort(unique(NC_waters$action_type)))
+      choices = sort(unique(NC_waters$action_type)),
+      selected = sort(unique(NC_waters$action_type))
+    )
     
     updateCheckboxGroupInput(
       session,
       "mitigation_filter",
-      selected = sort(unique(NC_waters$compensatory_mitigation_rqd)))
+      choices = sort(unique(NC_waters$compensatory_mitigation_rqd)),
+      selected = sort(unique(NC_waters$compensatory_mitigation_rqd))
+    )
     
     updateCheckboxGroupInput(
       session,
       "authority_filter",
-      selected = sort(unique(NC_waters$permit_authority)))
+      choices = sort(unique(NC_waters$permit_authority)),
+      selected = sort(unique(NC_waters$permit_authority))
+    )
     
-    impact_choices <- NC_waters %>%
-      distinct(impact_type) %>%
-      mutate(display = case_when(
-        impact_type == "Conversion of waters type (forested wetland to emergent wetland, stream to lake)" ~ "Conversion of waters type", 
-        impact_type == "Dredging (Section 10)" ~ "Dredging",
-        impact_type == "Excavation associated with the discharge of dredged or fill material" ~ "Excavation",
-        impact_type == "Other (Aquaculture, Work, Aerial or Submarine cable crossings)" ~ "Other",
-        impact_type == "Removal (Sec 10 structures)" ~ "Structure (to remove)",
-        impact_type == "Structure (Sec 10 only)" ~ "Structure (to build)",
-        impact_type == "Transport of dredged material (Sec 103)" ~ "Dredged material transport",
-        impact_type == "Work (non-fill, Section 10)" ~ "Other",
-        impact_type == "" ~ "Unknown",
-        
-        TRUE ~ impact_type #Leaves categories we're not renaming the same (eg. Ecological restoration) 
-      ))
     
     updateCheckboxGroupInput(
       session,
       "impact_filter",
-      selected = impact_choices$impact_type)
+      choices = sort(unique(NC_waters$impact_types)),
+      selected = sort(unique(NC_waters$impact_types))
+    )
     
     updateCheckboxGroupInput(
       session,
       "wetland_filter",
-      selected = sort(unique(NC_waters$resource_type)))
+      choices = sort(unique(NC_waters$resource_type)),
+      selected = sort(unique(NC_waters$resource_type))
+    )
+    
   })
   
   # --------------------------------------------------
@@ -588,7 +855,7 @@ server = function(session, input, output){
   filtered_data <- reactive({
     dat <- NC_waters
     
-    if (!is.null(input$fiscal_year_filter) &&
+    if (length(input$fiscal_year_filter) &&
         length(input$fiscal_year_filter) > 0) {
       dat <- dat %>%
         filter(fiscal_year %in% input$fiscal_year_filter)}
@@ -611,7 +878,7 @@ server = function(session, input, output){
     if (!is.null(input$impact_filter) &&
         length(input$impact_filter) > 0) {
       dat <- dat %>%
-        filter(impact_type %in% input$impact_filter)}
+        filter(impact_types %in% input$impact_filter)}
     
     if (!is.null(input$wetland_filter) &&
         length(input$wetland_filter) > 0) {
@@ -649,9 +916,9 @@ server = function(session, input, output){
   
   output$box4 <- renderValueBox({
     valueBox(
-      value = n_distinct(filtered_data()$impact_type),
+      value = n_distinct(filtered_data()$impact_types),
       subtitle = "Impact Types",
-      icon = icon("water"),
+      icon = icon("droplet"),
       color = "red")
   })
   
@@ -659,7 +926,7 @@ server = function(session, input, output){
   # --------------------------------------------------
   # PAGE 1 (Row 3): NWPs MAP
   # --------------------------------------------------
-  output$action_type_map <- renderLeaflet({
+  output$impact_types_map <- renderLeaflet({
     dat <- filtered_data()
     leaflet(dat) %>%
       addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
@@ -672,8 +939,8 @@ server = function(session, input, output){
         radius = 3,
         stroke = FALSE,
         fillOpacity = 0.7,
-        color = ~pal_action(action_type),
-        fillColor = ~pal_action(action_type),
+        color = ~pal_action(impact_types),
+        fillColor = ~pal_action(impact_types),
         
         popup = ~paste0(
           "<b>DA Number:</b> ", da_number,
@@ -684,8 +951,8 @@ server = function(session, input, output){
       addLegend(
         position = "topright",
         pal = pal_action,
-        values = dat$action_type,
-        title = "Action Type") %>%
+        values = dat$impact_types,
+        title = "Impact Type") %>%
       
       fitBounds(
         lng1 = -84.4,
@@ -791,9 +1058,46 @@ server = function(session, input, output){
       which.max(NC_HUC8_map$pnn_count)])
   
   observeEvent(input$huc8_pnn_map_shape_click, {
+    
     click <- input$huc8_pnn_map_shape_click
     req(click$id)
+    
     selected_huc8(click$id)
+    
+    leafletProxy("huc8_pnn_map") %>%
+      clearShapes() %>%
+      addPolygons(
+        data = NC_HUC8_map,
+        layerId = ~HUC_8,
+        fillColor = ~pal_pnn2(pnn_count),
+        
+        # Selected watershed = 0.8 opacity
+        # Unselected watersheds = 0.32 opacity (60% reduction)
+        fillOpacity = ~ifelse(
+          HUC_8 == selected_huc8(),
+          0.8,
+          0.32
+        ),
+        
+        color = "black",
+        weight = ~ifelse(
+          HUC_8 == selected_huc8(),
+          3,
+          1
+        ),
+        
+        popup = ~paste(
+          "<b>HUC8:</b>", HUC_8,
+          "<br><b>Number of PNNs:</b>", pnn_count
+        ),
+        
+        highlightOptions = highlightOptions(
+          weight = 3,
+          color = "yellow",
+          bringToFront = TRUE
+        )
+      )
+    
   })
   
   selected_huc8_data <- reactive({
@@ -808,8 +1112,8 @@ server = function(session, input, output){
   impact_summary <- reactive({
     selected_huc8_data() %>%
       st_drop_geometry() %>%
-      filter(!is.na(impact_type)) %>%
-      group_by(impact_type) %>%
+      filter(!is.na(impact_types)) %>%
+      group_by(impact_types) %>%
       summarise(
         PNNs = n_distinct(pnn),
         .groups = "drop") %>%
@@ -858,9 +1162,9 @@ server = function(session, input, output){
   
   output$box8 <- renderValueBox({
     valueBox(
-      value = n_distinct(selected_huc8_data()$impact_type),
+      value = n_distinct(selected_huc8_data()$impact_types),
       subtitle = "Impact Types",
-      icon = icon("water"),
+      icon = icon("droplet"),
       color = "red")
   })
   
@@ -946,7 +1250,7 @@ server = function(session, input, output){
   #Reactive Dataset
   impact_data <- reactive({
     req(input$impact_metric)
-    NC_waters %>%
+    NC_Wetland %>%
       filter(
         !is.na(.data[[input$impact_metric]]),
         .data[[input$impact_metric]] > 0)
@@ -1073,10 +1377,10 @@ server = function(session, input, output){
   # --------------------------------------------------
   # PAGE 3: Impact Type Chart
   # --------------------------------------------------
-  output$impact_type_chart <- renderHighchart({
+  output$impact_types_chart <- renderHighchart({
     dat <- impact_data() %>%
       st_drop_geometry() %>%
-      group_by(impact_type) %>%
+      group_by(impact_types) %>%
       
       summarise(
         Acres = sum(
@@ -1088,7 +1392,7 @@ server = function(session, input, output){
       dat,
       "bar",
       hcaes(
-        x = impact_type,
+        x = impact_types,
         y = Acres))
   })
   
@@ -1103,7 +1407,7 @@ server = function(session, input, output){
       select(
         da_number,
         permit_authority,
-        impact_type,
+        impact_types,
         all_of(input$impact_metric)
         )},
   options = list(
@@ -1128,6 +1432,241 @@ server = function(session, input, output){
   })
   
   # --------------------------------------------------
+  # PAGE 4: Value Boxes
+  # --------------------------------------------------
+  # Map metric labels
+  metric_titleB <- reactive({
+    switch(
+      input$impact_metricB,
+      "auth_fill_acres" =
+        "Authorized Fill Acres",
+      "auth_struc_acres" =
+        "Authorized Structure Acres",
+      "auth_drg_fill_acres" =
+        "Authorized Dredge Fill Acres",
+      "auth_drg_remvl_acres" =
+        "Authorized Dredge Removal Acres",
+      "mit_req_acres" =
+        "Mitigation Required Acres")
+  })
+  
+  #Reactive Dataset
+  impact_dataB <- reactive({
+    req(input$impact_metricB)
+    NC_Stream %>%
+      filter(
+        !is.na(.data[[input$impact_metricB]]),
+        .data[[input$impact_metricB]] > 0)
+  })
+  
+  # Value Boxes
+  output$box13 <- renderValueBox({
+    valueBox(round(
+      sum(impact_dataB()[[input$impact_metricB]],
+          na.rm = TRUE),
+      2),
+      "Total Acres",
+      icon = icon("water"),
+      color = "aqua")
+  })
+  
+  output$box14 <- renderValueBox({
+    valueBox(
+      n_distinct(
+        impact_dataB()$da_number),
+      "Permits",
+      icon = icon("file"),
+      color = "orange")
+  })
+  
+  output$box15 <- renderValueBox({
+    valueBox(
+      n_distinct(
+        impact_dataB()$NC_HUC8),
+      "HUC8 Watersheds",
+      icon = icon("map"),
+      color = "green")
+  })
+  
+  output$box16 <- renderValueBox({
+    valueBox(
+      round(
+        mean(
+          impact_dataB()[[input$impact_metricB]],
+          na.rm = TRUE
+        ),
+        2
+      ),
+      "Average Acres",
+      icon = icon("chart-bar"),
+      color = "red")
+  })
+  # --------------------------------------------------
+  # PAGE 4: Impact Map
+  # --------------------------------------------------
+  pal_acresB <- reactive({
+    colorNumeric(
+      palette = "viridis",
+      domain = impact_dataB()[[input$impact_metricB]],
+      na.color = "transparent")
+  })
+  
+  output$impact_mapB <- renderLeaflet({
+    
+    dat <- impact_dataB()
+    
+    dat$metric_value <- dat[[input$impact_metricB]]
+    
+    leaflet() %>%
+      
+      addProviderTiles(
+        providers$Esri.WorldGrayCanvas
+      ) %>%
+      
+      addPolygons(
+        data = NC_HUC8,
+        fillColor = "grey",
+        fillOpacity = 0.1,
+        color = "black",
+        weight = 1
+      ) %>%
+      
+      addCircleMarkers(
+        data = dat,
+        radius = ~pmax(2, sqrt(metric_value)),
+        fillColor = ~pal_acresB()(metric_value),
+        color = ~pal_acresB()(metric_value),
+        fillOpacity = 0.5,
+        weight = 1,
+        
+        popup = ~paste0(
+          "<b>DA Number:</b> ",
+          da_number,
+          "<br><b>",
+          metric_titleB(),
+          ":</b> ",
+          round(metric_value, 2)
+        )
+      ) %>%
+      
+      addLegend(
+        position = "topright",
+        pal = pal_acresB(),
+        values = dat$metric_value,
+        title = metric_titleB()
+      ) %>%
+      
+      fitBounds(
+        lng1 = -84.4,
+        lat1 = 33.8,
+        lng2 = -75.4,
+        lat2 = 36.6
+      )
+    
+  })
+  
+  # --------------------------------------------------
+  # PAGE 4: Permit Authority Chart
+  # --------------------------------------------------
+  output$impact_authority_chartB <- renderHighchart({
+    
+    dat <- impact_dataB() %>%
+      st_drop_geometry() %>%
+      group_by(permit_authority) %>%
+      summarise(
+        Acres = sum(
+          .data[[input$impact_metricB]],
+          na.rm = TRUE
+        ),
+        .groups = "drop"
+      ) %>%
+      arrange(desc(Acres))
+    
+    hchart(
+      dat,
+      "column",
+      hcaes(
+        x = permit_authority,
+        y = Acres
+      )
+    )
+    
+  })
+  
+  # --------------------------------------------------
+  # PAGE 4: Impact Type Chart
+  # --------------------------------------------------
+  output$impact_types_chartB <- renderHighchart({
+    
+    dat <- impact_dataB() %>%
+      st_drop_geometry() %>%
+      group_by(impact_types) %>%
+      summarise(
+        Acres = sum(
+          .data[[input$impact_metricB]],
+          na.rm = TRUE
+        ),
+        .groups = "drop"
+      )
+    
+    hchart(
+      dat,
+      "bar",
+      hcaes(
+        x = impact_types,
+        y = Acres
+      )
+    )
+    
+  })
+  
+  # --------------------------------------------------
+  # PAGE 4: Table
+  # --------------------------------------------------
+  output$impact_tableB <- renderDT({
+    
+    impact_dataB() %>%
+      st_drop_geometry() %>%
+      select(
+        da_number,
+        permit_authority,
+        impact_types,
+        all_of(input$impact_metricB)
+      )
+    
+  },
+  options = list(
+    pageLength = 10,
+    scrollX = TRUE
+  ))
+  
+  output$impact_downloadB <- downloadHandler(
+    
+    filename = function() {
+      
+      paste0(
+        input$impact_metricB,
+        "_streams_",
+        Sys.Date(),
+        ".csv"
+      )
+      
+    },
+    
+    content = function(file) {
+      
+      write.csv(
+        impact_dataB() %>%
+          st_drop_geometry(),
+        file,
+        row.names = FALSE
+      )
+      
+    }
+    
+  )
+  
+  # --------------------------------------------------
   # Help button
   # --------------------------------------------------
   
@@ -1137,4 +1676,4 @@ server = function(session, input, output){
 } # End Server function
 
 # Run the application 
-shinyApp(ui = ui, server = server))
+shinyApp(ui = ui, server = server)
