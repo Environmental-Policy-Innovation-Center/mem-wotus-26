@@ -106,6 +106,7 @@ NC_LOSS <- NC_waters %>%
     impact_type %in% c(
       "Discharge of fill material",
       "Discharge of dredged material"))
+# Replication of permanent losses includes excavation
 
 NC_Wetland <- NC_waters %>%
   filter(
