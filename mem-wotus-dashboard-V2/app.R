@@ -135,7 +135,7 @@ ui <- dashboardPage(
           title = "Welcome",
           width = 9,
           p("Introduction to the National Wetland Permit Explorer."),
-          p("Describe the purpose of the dashboard, methodology, and key uses.")
+          p("This dashboard was developed as a tool to evaluate the cumulative impacts on wetlands of issued Clean Water Act (CWA) Section 404 General Permits and mitigation efforts in North Carolina, focusing primarily on Nationwide Permits (NWPs). The following maps are based on the U.S. Army Corp of Engineer’s (USACE) Operations and Maintenance Business Information Link (OMBIL) Regulatory Model (ORM2) database. This data is publicly available but difficult to interpret in its raw form. This dashboard is designed to represent the data visually via interactive maps, tables, and charts that can be adjusted based on user interest. It is intended for use by the general public who are interested in the effects of CWA Section 404 General Permits, and by policymakers who can benefit from more easily accessible USACE data.")
         ),
         
         box(
@@ -227,9 +227,31 @@ ui <- dashboardPage(
           width = 3,
           collapsible = TRUE,
           collapsed = TRUE,
-          p("Authorized Fill Acres refers to the acreage of wetlands or waters approved for impact under a Section 404 permit.")
+          p(
+            strong("Clean Water Act: "),
+            "Initially known as the Federal Water Pollution Control Act (1948), this act established a structure for the regulation of discharged pollutants into waters of the United States and regulations for surface water quality standards. Click here for the US EPA’s summary of the CWA, and here for the full text. (see 33 U.S.C. § 1251 et seq. (1972))"
+          ),
+          
+          p(
+            strong("Section 404: "),
+            "This section of the CWA established a federal permitting program regulating the discharge of dredged or fill material into “waters of the United States”, including qualifying wetlands. Click here for the US EPA’s Section 404 Overview, here for information regarding the Section 404 Permit Program, and here for wetland-specific permitting information."
+          ),
+          
+          p(
+            strong("General Permits: "),
+            "Permits designed for projects involving structures, work, or discharges that will result in “no more than minimally adverse individual or cumulative effects”. These permits include Nationwide Permits, Regional General Permits, and Programmatic General Permits, issued for a particular category of activity, and designed to streamline USACE’s project authorization process. Click here for USACE’s General Permit explanation resources."
+          ),
+          
+          p(
+            strong("Nationwide Permits: "),
+            "These permits are activity-specific and designed to streamline the project application and authorization process where projects will have “minimal adverse impacts”. USACE re-evaluates and approves NWPs on a 5-year cycle, authorizing categories of activities in which individual projects must fall to be permitted. Click here for USACE’s NWP explanation resources."
+          ),
+          
+          p(
+            strong("Authorized Fill Acres: "),
+            "The acreage of wetlands or waters approved for impact under a Section 404 permit."
+          )
         )
-        
       )
     
     # -------------------------------------

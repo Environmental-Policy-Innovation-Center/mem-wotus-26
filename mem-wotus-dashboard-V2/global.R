@@ -36,7 +36,7 @@ library(bslib)
 getwd()
 
 # Load CSV file from personal desktop folder into R
-clean_orm_Wilmington <- read.csv("C:/Duke_MEM_MP_2026_2027_CWA_Data_Viz/clean1625_Wilmington.csv")
+clean_orm_Wilmington <- read.csv("D:/MP_Files/clean1625_Wilmington.csv")
 
 # Filter for last wetland permit reporting period (2021-2025) to reflect updates from ORM SOP 2021
 NC_post_2021 <- clean_orm_Wilmington %>%
